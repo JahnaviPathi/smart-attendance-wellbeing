@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Detection Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkSession()">
+
+    <div class="navbar">
+        <h2>Stress Detection Dashboard</h2>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="container">
+        <div class="detection-box">
+            <h3>Live Stress Detection</h3>
+            <div class="video-wrap">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+            </div>
+            <div class="controls">
+                <button id="capture-btn" class="btn-primary">Capture & Detect</button>
+            </div>
+            <p id="status-msg">Ready to capture...</p>
+        </div>
+
+        <hr>
+
+        <div id="quiz-section" class="quiz-box">
+            <h3>Quick Stress Assessment</h3>
+            
+            <p>1. How overwhelmed have you felt today?</p>
+            <select class="q" id="q1">
+                <option value="1">Not at all</option>
+                <option value="3">Somewhat</option>
+                <option value="5">Very much</option>
+            </select>
+            
+            <p>2. Have you had trouble concentrating?</p>
+            <select class="q" id="q2">
+                <option value="1">No</option>
+                <option value="3">A little</option>
+                <option value="5">Constantly</option>
+            </select>
+
+            <p>3. Do you feel physically exhausted?</p>
+            <select class="q" id="q3">
+                <option value="1">No</option>
+                <option value="3">Tired</option>
+                <option value="5">Exhausted</option>
+            </select>
+            
+            <br><br>
+            <button class="btn-submit" onclick="submitQuiz()">Analyze Final Stress</button>
+        </div>
+
+        <hr>
+
+        <div class="history-box">
+            <h3>Student Stress History</h3>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Emotion</th>
+                        <th>Stress Level</th>
+                        <th>Feedback / Score</th>
+                    </tr>
+                </thead>
+                <tbody id="dashboard-data">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

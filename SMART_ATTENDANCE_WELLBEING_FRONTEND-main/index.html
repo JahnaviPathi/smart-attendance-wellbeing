@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Stress Detection - Login/Register</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="container">
+        <div id="register-box" class="form-box" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5">
+            <h2>Student Registration</h2>
+            <form id="register-form">
+                <input type="text" id="reg-name" placeholder="Name" required>
+                <input type="text" id="reg-roll" placeholder="Roll Number" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="text" id="reg-class" placeholder="Class" required>
+                <input type="password" id="reg-pass" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <span onclick="toggleAuth()">Login</span></p>
+        </div>
+
+        <div id="login-box" class="form-box hidden" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5">
+            <h2>Student Login</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-pass" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>New here? <span onclick="toggleAuth()">Register</span></p>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
